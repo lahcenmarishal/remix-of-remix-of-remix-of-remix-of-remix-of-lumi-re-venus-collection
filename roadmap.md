@@ -1,0 +1,20 @@
+# Set & Shine
+- [ ] Lire les produits en priorité depuis la base, avec secours local en cas de panne
+- [ ] Enregistrer les commandes dans Google Sheets et dans la base quand chaque service est disponible
+- [ ] Restaurer les prix individuels et les filtres classiques, sans étiquette Liquidation
+- [ ] Alimenter le flux Meta depuis la même source hybride et vérifier les pages et tests
+- [x] Vérifier et fiabiliser le flux XML Meta depuis le catalogue existant
+- [x] Fournir l’URL prévue et les étapes Commerce Manager
+- [x] Configurer le flux et les métadonnées pour l’adresse finale https://setandshine.vercel.app/
+- [ ] Vérifier le flux et les photos sur la production Vercel après redéploiement avec l’adresse finale
+- [x] Rendre les photos des ensembles accessibles sur Vercel sans changer le catalogue
+- [x] Ajouter les dix ensembles photographiés au catalogue avec leurs informations et prix de 79 à 99 DH
+- [x] Ajouter 10 nouvelles photos (8 ensembles dont 2 déclinés en 2 coloris : serpents rouge/vert, gemmes vert/noir)
+- [x] Conserver le parcours d’achat hérité : fiche produit, commande directe ou panier, coordonnées et demande enregistrée
+- [x] Nouveau style épuré et photos fournies, uniquement ensembles de bagues et bracelets
+- [x] Accueil vitrine (collections, sélection 4–8, univers, avis, réassurance)
+- [x] Boutique complète avec filtres, tri, chargement progressif
+- [x] Pages collections + fiche produit par URL
+- [x] À propos, Contact, Livraison, Retours, CGV, Confidentialité
+- [x] Admin : sélection accueil, collections, avis (masquage), contenus
+- [x] Admin : sélection des commandes et export CSV pour la société de livraison (+35 DH, +30 DH Casablanca)
