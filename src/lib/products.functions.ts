@@ -1,5 +1,5 @@
-import { getLocalProducts } from '@/data/local-catalog';
+import { createServerFn } from '@tanstack/react-start';
+import { getCatalogProducts } from './catalog.server';
 
-export async function listProducts() {
-  return getLocalProducts();
-}
+export const listProducts = createServerFn({ method: 'GET' })
+  .handler(async () => getCatalogProducts());

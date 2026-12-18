@@ -1,5 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { getLocalProducts } from '@/data/local-catalog';
 import { generateMetaCatalog } from '@/lib/meta-catalog';
 
 export const Route = createFileRoute('/feeds/meta-catalog.xml')({
@@ -7,7 +6,8 @@ export const Route = createFileRoute('/feeds/meta-catalog.xml')({
     handlers: {
       GET: async () => {
         try {
-          const xml = generateMetaCatalog(getLocalProducts());
+          const { getCatalogProducts } = await import('@/lib/catalog.server');
+          const xml = generateMetaCatalog(await getCatalogProducts());
           return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=0, s-maxage=300' } });
         } catch (e) {
           console.error('meta feed error', e);

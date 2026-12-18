@@ -1,5 +1,5 @@
 import { createServerFn } from '@tanstack/react-start';
-import { getLocalProducts } from '@/data/local-catalog';
+import { getCatalogProducts } from '@/lib/catalog.server';
 import { buildOrderPayload, orderSubmissionSchema } from './order-payload';
 import { attemptOrderWrites } from './order-destinations';
 
@@ -8,7 +8,7 @@ const SHEETS_WEBHOOK = 'https://script.google.com/macros/s/AKfycbz4X7mGTM8YTJ2B0
 export const submitOrder = createServerFn({ method: 'POST' })
   .inputValidator((input: unknown) => orderSubmissionSchema.parse(input))
   .handler(async ({ data }) => {
-    const submission = buildOrderPayload(data, getLocalProducts(), crypto.randomUUID(), new Date().toISOString());
+    const submission = buildOrderPayload(data, await getCatalogProducts(), crypto.randomUUID(), new Date().toISOString());
     try {
       const { sheetsSaved, databaseSaved } = await attemptOrderWrites(
         async () => {
