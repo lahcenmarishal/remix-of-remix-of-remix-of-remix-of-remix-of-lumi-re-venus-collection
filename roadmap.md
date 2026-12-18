@@ -1,7 +1,7 @@
 # Set & Shine
 - [ ] Lire les produits en priorité depuis la base, avec secours local en cas de panne
 - [ ] Enregistrer les commandes dans Google Sheets et dans la base quand chaque service est disponible
-- [ ] Restaurer les prix individuels et les filtres classiques, sans étiquette Liquidation
+- [x] Restaurer les prix individuels et les filtres classiques, sans étiquette Liquidation
 - [ ] Alimenter le flux Meta depuis la même source hybride et vérifier les pages et tests
 - [x] Vérifier et fiabiliser le flux XML Meta depuis le catalogue existant
 - [x] Fournir l’URL prévue et les étapes Commerce Manager

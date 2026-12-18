@@ -30,7 +30,9 @@ export function ProductCard({ product, variants = [product] }: { product: Produc
 
 const priceRanges = [
   { key: 'all', label: 'Tous les prix', test: () => true },
-  { key: '99', label: 'Liquidation · 99 DH', test: (p: number) => p === 99 },
+  { key: 'lt85', label: 'Moins de 85 DH', test: (p: number) => p < 85 },
+  { key: '85-95', label: 'De 85 à 95 DH', test: (p: number) => p >= 85 && p <= 95 },
+  { key: 'gt95', label: 'Plus de 95 DH', test: (p: number) => p > 95 },
 ];
 const PAGE = 12;
 

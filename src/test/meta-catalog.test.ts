@@ -30,13 +30,15 @@ describe('Flux Meta', () => {
     expect(field(doc, 'brand')).toBe('Set & Shine');
     expect(field(doc, 'custom_label_0')).toBe('Liquidation');
   });
-  it('publie les vingt-quatre produits locaux à 99 MAD avec leur étiquette de liquidation', () => {
+  it('publie les vingt-quatre produits locaux à leur prix réel, sans étiquette de liquidation', () => {
     const doc = parse(localProducts);
     const items = Array.from(doc.getElementsByTagName('item'));
     expect(items).toHaveLength(24);
+    const prices = new Map(localProducts.map(product => [product.id, product.price]));
     for (const item of items) {
-      expect(item.getElementsByTagNameNS('http://base.google.com/ns/1.0', 'price')[0]?.textContent).toBe('99.00 MAD');
-      expect(item.getElementsByTagNameNS('http://base.google.com/ns/1.0', 'custom_label_0')[0]?.textContent).toBe('Liquidation');
+      const id = item.getElementsByTagNameNS('http://base.google.com/ns/1.0', 'id')[0]?.textContent ?? '';
+      expect(item.getElementsByTagNameNS('http://base.google.com/ns/1.0', 'price')[0]?.textContent).toBe(`${prices.get(id)?.toFixed(2)} MAD`);
+      expect(item.getElementsByTagNameNS('http://base.google.com/ns/1.0', 'custom_label_0')).toHaveLength(0);
     }
   });
   it('annonce la livraison gratuite au Maroc', () => {

@@ -7,14 +7,14 @@ const product = localProducts.find(item => item.active);
 if (!product) throw new Error('Le catalogue local doit contenir au moins un produit actif.');
 
 describe('Envoi de commande à Google Sheets', () => {
-  it('calcule le total à partir du catalogue à 99 DH et prépare les colonnes attendues', () => {
+  it('calcule le total à partir du prix réel du catalogue et prépare les colonnes attendues', () => {
     const data = orderSubmissionSchema.parse({
       customerName: 'Nadia Test', phone: '0612345678', city: 'Rabat', address: 'Rue des Fleurs 12',
       items: [{ productId: product.id, size: 'Unique', quantity: 2, price: 1 }],
     });
     const submission = buildOrderPayload(data, localProducts, '0123456789abcdef', '2026-11-28T20:00:00.000Z');
 
-    expect(submission.total).toBe(198);
+    expect(submission.total).toBe(product.price * 2);
     expect(submission.reference).toBe('01234567');
     expect(submission.payload).toEqual({
       created_at: '2026-11-28T20:00:00.000Z',
@@ -25,7 +25,7 @@ describe('Envoi de commande à Google Sheets', () => {
       customer_address: 'Rue des Fleurs 12',
       items_summary: `${product.name} × 2`,
       total_items: 2,
-      total_price: 198,
+      total_price: product.price * 2,
     });
     expect(submission.databaseOrder).toEqual({
       id: '0123456789abcdef',
@@ -33,8 +33,8 @@ describe('Envoi de commande à Google Sheets', () => {
       phone: '0612345678',
       city: 'Rabat',
       address: 'Rue des Fleurs 12',
-      items: [{ product_id: product.id, name: product.name, size: 'Unique', quantity: 2, unit_price: 99 }],
-      total: 198,
+      items: [{ product_id: product.id, name: product.name, size: 'Unique', quantity: 2, unit_price: product.price }],
+      total: product.price * 2,
       status: 'pending',
       created_at: '2026-11-28T20:00:00.000Z',
     });
